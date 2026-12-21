@@ -22,12 +22,25 @@ Tool availability and approval prompts depend on your Copilot configuration.
 ## Prerequisites
 
 - VS Code with GitHub Copilot and access to the required local tools.
-- [WDCLI](https://developer.workday.com/doc/GUID-fab8db7c-9305-41d2-8606-64aa81ce2e68-enHYPHENus.md)
-  and a Workday account with appropriate App Hub and tenant permissions for
+- A Workday account with appropriate App Hub and tenant permissions for
   actions you request. Sign in interactively when needed; never share tokens.
+- [WDCLI](https://developer.workday.com/doc/GUID-fab8db7c-9305-41d2-8606-64aa81ce2e68-enHYPHENus.md)
+  is optional. The agent asks whether it is available and permitted before
+  using it; no CLI installation is required for the browser workflow.
 - An existing app source download or a supported app-creation workflow.
   Workday's [Local Disk Sync](https://developer.workday.com/doc/GUID-b301c530-04b0-4976-a937-62d51f29d4f7-enHYPHENus.md)
-  is an optional way to edit an existing App Hub app alongside Builder.
+  is an optional way to edit an existing App Hub app alongside Builder, subject
+  to entitlement, an approved Chromium-based browser, and corporate policy.
+
+## Without WDCLI
+
+Create the app in Workday Builder if necessary, save it to App Hub, then
+download its source in the browser and extract it to a local folder. Open that
+folder in Copilot. When Local Disk Sync is available, open the same folder in
+Builder; local edits then appear in Builder. Confirm before editing a live
+synced folder. Validate in Builder and separately approve any App Hub save,
+deployment, or execution. If sync or browser automation is unavailable, the
+agent provides manual Builder steps rather than claiming they were performed.
 
 ## What it can do
 
