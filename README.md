@@ -1,50 +1,45 @@
-# Workday Orchestrate Developer Agent
+# Workday Orchestrate Copilot Agent
 
-This directory contains a native Workday Custom Agent definition and skill,
-adapted from the VS Code Orchestrate agent:
+A GitHub Copilot custom agent for developing Workday Orchestrate integration
+apps from VS Code. It works outside Workday and uses the local workspace,
+available Copilot tools, Workday documentation, and WDCLI when available.
 
-- `agents/orchestrate-developer.agent`
-- `agents/orchestrate-development.agentskill`
+## Install
 
-These are component drafts, not a complete App Hub app or a validated upload
-package. They have not been imported, validated, deployed, registered, or
-tested in Workday. No app manifest, tenant identifiers, credentials, or
-tenant-specific tool WIDs are included.
+The agent is in `.github/agents/workday-orchestrate.agent.md`. It is available
+when this repository is open in VS Code. To use it across projects with the
+Copilot harness, copy that file to `~/.copilot/agents/`, then start a new
+Copilot session and select **Workday Orchestrate Builder** in the agent picker.
+Alternatively, copy it to `.github/agents/` in an integration app's workspace.
+See [VS Code custom agent locations](https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference#_custom-agent-file-locations).
+An agent with the same filename in a workspace takes precedence over the
+user-level copy.
 
-## Use in Workday
+Install updates by copying the file again after reviewing your existing copy.
+The agent file contains instructions, not a Workday app or a grant of access.
+Tool availability and approval prompts depend on your Copilot configuration.
 
-1. Create an Agent app in Workday App Builder and connect an approved
-   development tenant. Follow Workday's
-   [custom agent instructions](https://developer.workday.com/doc/GUID-c2e04f80-557a-4968-8957-9f1210156908-enHYPHENus.md).
-2. Add an agent and skill using App Builder's supported component editor,
-   using the corresponding local files as the source. Set their component
-   names to match the `name` fields and ensure the agent references the
-   skill. Use the Builder-generated app manifest for any later app upload;
-   this directory alone is not an app upload package.
-3. Validate in App Builder. This draft intentionally declares empty tool
-   lists; whether a tool-free skill is accepted must be confirmed there.
-   If Workday requires a tool, discover a suitable one and its actual WID,
-   configure both lists, and validate again; do not invent IDs.
-4. After separate approval, save and deploy to a development tenant,
-   configure and activate the agent in Agent System of Record, and test with
-   sanitized inputs and appropriate security.
+## Prerequisites
 
-## Capabilities and limits
+- VS Code with GitHub Copilot and access to the required local tools.
+- [WDCLI](https://developer.workday.com/doc/GUID-fab8db7c-9305-41d2-8606-64aa81ce2e68-enHYPHENus.md)
+  and a Workday account with appropriate App Hub and tenant permissions for
+  actions you request. Sign in interactively when needed; never share tokens.
+- An existing app source download or a supported app-creation workflow.
+  Workday's [Local Disk Sync](https://developer.workday.com/doc/GUID-b301c530-04b0-4976-a937-62d51f29d4f7-enHYPHENus.md)
+  is an optional way to edit an existing App Hub app alongside Builder.
 
-Without configured tools, the agent can advise on supplied information and
-draft proposed changes. It cannot access VS Code, run WDCLI, browse the
-documentation links, inspect App Hub, create or modify an orchestration,
-deploy an app, or execute a test. References are for the developer to consult
-unless a suitable supported tool is configured.
+## What it can do
 
-To enable actions, identify appropriate Workday Agent-Ready MCP tools or
-Custom Agent Actions, discover the actual names and WIDs in the target
-environment, configure `allowed-tools` and `tool-wids`, and verify
-permissions and behavior. No documented tools for editing Orchestrate
-source have been established for this draft. Workday's native runtime does
-not give this agent the local VS Code and WDCLI capabilities of the original
-agent automatically.
+Ask the agent to create, change, review, or troubleshoot an integration. Give
+it the intended behavior and, for an existing app, identify the authoritative
+local folder or App Hub app and version. It can inspect and edit local source,
+consult documentation, and use supported WDCLI commands when authorized.
 
-See Workday's [sample artifacts](https://developer.workday.com/doc/GUID-7e74bb3c-7459-4516-bda7-abe03b7aa456-enHYPHENus.md),
-[tool reference](https://developer.workday.com/doc/GUID-518c7fda-2746-4b4b-86d0-64fe8e7b2852-enHYPHENus.md),
-and [tool discovery instructions](https://developer.workday.com/doc/GUID-f86470b2-4283-48e6-8d7e-18c91c470878-enHYPHENus.md).
+Workday access comes from the signed-in user's permissions, not this agent.
+The agent cannot grant itself Workday permissions or guarantee that a
+particular action is available. App Hub writes, deployment, and integration
+execution require separate approval. Local checks and WDCLI App Builder
+validation do not replace Orchestration Builder validation or tenant tests.
+When a required operation is not supported or accessible, the agent reports
+the blocker and the next manual step rather than claiming success.
