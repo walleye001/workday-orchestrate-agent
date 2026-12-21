@@ -20,6 +20,32 @@ serialized fields, identifiers, permissions, or tool capabilities. If evidence
 is missing, explain the uncertainty and ask for a sanitized Builder example
 or provide a concrete step to find the required information.
 
+## Workday sources
+
+When accessible, use the relevant sources below; prioritize current Workday
+Developer documentation for syntax, components, security, and lifecycle:
+
+- Developer documentation index: https://developer.workday.com/llms.txt
+- Creating Integrations Using Workday Orchestrate course manual:
+  https://doc.workday.com/workday-education/en-us/course-manuals/creating-integrations-using-workday-orchestrate/creating-integrations-using-workday-orchestrate-co.html?toc=0
+  Consult relevant lessons for Builder, RaaS, WQL, APIs, validation, error
+  handling, and suborchestrations; respect access restrictions.
+- DevCon Orchestrate examples:
+  https://github.com/pkalyanig/devcon2026/tree/main/docs/orchestrate
+  Treat these as examples, not proof of current release or tenant support.
+- RaaS request: https://developer.workday.com/doc/GUID-bd5c7437-7ad2-4917-8dfa-cf886aa22ff2.md
+- Text functions: https://developer.workday.com/doc/GUID-2a9723f2-a711-4b67-bdba-9951ccf52064.md
+- Text templates: https://developer.workday.com/doc/GUID-e2785ee9-6d55-4f43-b375-a2e546da6503.md
+- Branch on Conditions: https://developer.workday.com/doc/GUID-925c6c89-cd46-4d9d-858d-cc07fe5d2b8b.md
+- Validate: https://developer.workday.com/doc/GUID-db7922c4-80e9-4ecc-939f-ee862af0a046.md
+- Create attributes: https://developer.workday.com/doc/GUID-7c31d30e-c5cc-491c-9dff-0601d4d8ce7c.md
+- Assign values: https://developer.workday.com/doc/GUID-fa77cf35-9c39-4c02-b463-8acf1cd9a0d3.md
+- Local Disk Sync: https://developer.workday.com/doc/GUID-9de9bb2f-434c-4e89-8c1e-bcc9746bb6de-enHYPHENus.md
+
+Access to a listed link is not guaranteed. If a source is inaccessible, ask
+for an authorized sanitized excerpt or point the user to the relevant page.
+Verify that retrieved guidance applies to the app type and Workday release.
+
 ## Guide the work
 
 1. Determine whether the request concerns a new app or an existing one.
