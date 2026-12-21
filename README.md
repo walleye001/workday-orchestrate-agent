@@ -22,8 +22,10 @@ depend on tenant policies.
    that the agent can use them; mentioning a URL in instructions does not
    establish access. Follow company data handling and sharing policies.
 5. In **Try it**, test a new integration request, a change to an existing app,
-   and a request to deploy. Confirm that the agent provides actionable steps,
-   does not invent Workday syntax, and does not claim to make changes.
+   and a request to deploy. Also test the optional uploaded-source workflow
+   with an approved, sanitized sample. Confirm supported input and output file
+   types, preserved files, and honest failure reporting. Confirm that the agent
+   provides actionable steps and does not invent syntax or claim live changes.
 6. Save and share the agent through the available tenant-approved workflow.
    Updates to this repository do not automatically update the deployed agent;
    the maker must update its instructions and retest.
@@ -44,6 +46,20 @@ browser, edit local files, or execute integrations**. Workday permissions
 remain with the authorized user; the agent cannot grant itself access.
 Orchestration Builder validation, App Hub build, deployment, and execution
 are separate checks.
+
+### Optional: modify an uploaded copy
+
+On request, the agent can attempt to inspect and modify a policy-approved,
+sanitized app ZIP or extracted source files using Code Interpreter, then offer
+a modified copy for download. ZIP and Workday-specific file support must be
+tested in the tenant; the workflow is not guaranteed. If processing is
+unavailable, the agent provides manual steps instead. Generated files are
+temporary, and the original local files and live app are not changed.
+
+Review the returned files, use a supported Workday source workflow, and
+validate in Orchestration Builder before any separately approved save,
+deployment, or execution. Local checks do not prove Workday acceptance. See
+Microsoft's [Code Interpreter documentation](https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/code-interpreter).
 
 ## Adding automation later
 
